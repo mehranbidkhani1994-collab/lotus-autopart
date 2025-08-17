@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>لیست قطعات یدکی خودرو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn&display=swap" rel="stylesheet" />
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/44/44496.png" />
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: #f9fbfd;
+            margin: 0; padding: 20px;
+            direction: rtl;
+            color: #34495e;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            padding: 15px 20px;
+            z-index: 100;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 2.4rem;
+            color: #2c3e50;
+        }
+        .catalog {
+            max-width: 700px;
+            width: 100%;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 15px 30px rgba(44, 62, 80, 0.12);
+            padding: 30px 35px 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        #search-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        #search-wrapper::before {
+            content: "🔍";
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #2980b9;
+            pointer-events: none;
+        }
+        #search {
+            width: 100%;
+            padding: 16px 50px 16px 18px;
+            font-size: 1.25rem;
+            border: 2px solid #2980b9;
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        #search:focus {
+            border-color: #1c5980;
+            box-shadow: 0 0 10px rgba(41, 128, 185, 0.6);
+        }
+        #clear-btn {
+            position: absolute;
+            top: 50%;
+            left: 18px;
+            transform: translateY(-50%);
+            background: #e74c3c;
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 22px;
+            line-height: 30px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 0 3px 8px rgba(231, 76, 60, 0.7);
+            transition: background-color 0.25s ease;
+        }
+        #clear-btn:hover {
+            background: #c0392b;
+        }
+        #result-count {
+            font-size: 1.15rem;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: 600;
+            text-align: center;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+        }
+        li {
+            flex: 1 1 320px;
+            background: #f7f9fc;
+            border-radius: 14px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        li:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(41, 128, 185, 0.2);
+        }
+        li.hide {
+            opacity: 0;
+            pointer-events: none;
+            height: 0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            transition: opacity 0.35s ease;
+        }
+        a.button {
+            display: block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 20px 24px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-align: center;
+            border-radius: 14px 14px 0 0;
+            box-shadow: 0 8px 20px rgba(41, 128, 185, 0.25);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            flex-shrink: 0;
+        }
+        a.button:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #2471a3 100%);
+            box-shadow: 0 12px 30px rgba(41, 128, 185, 0.45);
+            transform: translateY(-3px);
+        }
+        .desc {
+            padding: 15px 18px 25px;
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        @media (max-width: 720px) {
+            body { padding: 15px 10px; }
+            .catalog { padding: 25px 20px 30px; }
+            #search { font-size: 1.3rem; padding: 16px 50px 16px 18px; }
+            #clear-btn { width: 32px; height: 32px; font-size: 22px; left: 15px; }
+            a.button { font-size: 1.15rem; padding: 18px 20px; }
+            .desc { font-size: 1.05rem; padding: 15px 15px 20px; }
+            ul { gap: 14px; }
+        }
+        @media (max-width: 400px) {
+            ul { flex-direction: column; }
+            li { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>لیست قطعات یدکی خودرو</header>
+    <div class="catalog" role="main">
+        <div id="search-wrapper">
+            <input type="text" id="search" placeholder="جستجو در کاتالوگ‌ها..." autocomplete="off" aria-label="جستجو در کاتالوگ‌ها" />
+            <button id="clear-btn" aria-label="پاک کردن جستجو">&times;</button>
+        </div>
+        <div id="result-count" aria-live="polite">۸ نتیجه یافت شد</div>
+        <ul id="catalog-list">
+            <li>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1MIHyJV6-FO8884vOCZgwUa6rDzXNFp6v/view">لیست قیمت محصولات BOSCH</a>
+                <div class="desc">کاتالوگ قیمت محصولات برند BOSCH شامل لوازم الکترونیکی خودرو و یکسال گارانتی مرجوعی.</div>
+            </li>
+            <li>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1Ctntz3leFmXO_uf8aRdLclJWI4LnErpy/view">لیست قیمت محصولات اتحاد موتور IREMCO</a>
+                <div class="desc">لیست قیمت قطعات و محصولات اتحاد موتور IREMCO با کیفیت بالا.</div>
+            </li>
+            <li>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1LKq2ejSghv-yLGNZqF4i26op_FmKZzSW/view">لیست قیمت محصولات بهرام الکترونیک</a>
+                <div class="desc">کاتالوگ بهرام الکترونیک شامل انواع قطعات الکترونیکی خودرو.</div>
+            </li>
+            <li>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1cbPo5ibDO9FPOR6iOB4R8GYTes1lX4jE/view">لیست قیمت محصولات شیشه بالابر ابری</a>
+                <div class="desc">لیست قیمت شیشه بالابر ابری با کیفیت و قیمت مناسب.</div>
+            </li>
+            <li>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1tTgN1LKpf3kb9OjNnXyJrs3AA1vUA4kE/view">لیست قیمت محصولات آذرین ماد پارت راز</a>
+                <div class="desc">کاتالوگ محصولات آذرین ماد پارت راز، قطعات یدکی متنوع و اورجینال.</div>
+            </li>
+            <li>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1oIGUzNV3OCIwEU0vtwpgWsE1m7VUfOJc/view?usp=drivesdk">لیست قیمت محصولات LZNF</a>
+                <div class="desc">کاتالوگ قیمت محصولات LZNF شامل قطعات برقی خودرو و یکسال گارانتی مرجوعی.</div>
+            </li>
+            <li>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1o0Yz_pBjDskoxh-skvK6eOZB8Ph_BT55/view?usp=drivesdk">لیست قیمت محصولات AMIRNIA</a>
+                <div class="desc">کاتالوگ قیمت محصولات AMIRNIA شامل قطعات یدکی خودرو متنوع و اورجینال.</div>
+            </li>
+            <li>
+                <a class="button" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/file/d/1qmHQK1qcshxw-XMgV8MOf8CeKDSffbtw/view?usp=drivesdk">لیست قیمت محصولات Fanavaran</a>
+                <div class="desc">کاتالوگ قیمت محصولات Fanavaran شامل تمامی چراغ‌های خودرو.</div>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('search');
+        const catalogList = document.getElementById('catalog-list');
+        const items = catalogList.getElementsByTagName('li');
+        const resultCount = document.getElementById('result-count');
+        const clearBtn = document.getElementById('clear-btn');
+
+        function updateList() {
+            const filter = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+            for (let i = 0; i < items.length; i++) {
+                const text = items[i].textContent.toLowerCase();
+                if (text.includes(filter)) {
+                    items[i].classList.remove('hide');
+                    visibleCount++;
+                } else {
+                    items[i].classList.add('hide');
+                }
+            }
+            resultCount.textContent = visibleCount > 0 ? `${visibleCount} نتیجه یافت شد` : `موردی پیدا نشد`;
+            clearBtn.style.display = filter.length > 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', updateList);
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            updateList();
+            searchInput.focus();
+        });
+
+        updateList();
+    </script>
+</body>
+</html>
